@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零售攻略二 - 香港零售管理協會 | 中小企支援</title>
+<link rel="shortcut icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font-family:Arial,"Microsoft JhengHei","PingFang HK",sans-serif;background:#dfe7ea;color:#223}
+header,footer{background:#1f8ba3;color:#fff;display:flex;align-items:center;gap:.75rem;padding:.5rem .75rem;flex:none}
+header h1{font-size:1rem;margin:0;flex:1}
+header a{color:#fff;font-size:.9rem;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:.5rem;overflow:auto}
+main.zoom{display:block;text-align:center}
+main a{display:block;height:100%;line-height:0}
+main img{height:100%;max-width:100%;object-fit:contain;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+main.two a{max-width:50%}
+footer{justify-content:center}
+button{font:inherit;min-width:5rem;min-height:2.5rem;border:1px solid #fff;border-radius:.3rem;background:#fff;color:#14606f;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+select{font:inherit;min-height:2.5rem}
+</style>
+</head>
+<body>
+<header><h1>零售攻略二</h1><a href="/uploadfile/ebook-2011/files/assets/seo/toc">文字版</a><a href="/b5/home/home">返回主頁</a></header>
+<main id="m" aria-live="polite"><noscript>請使用 <a href="/uploadfile/ebook-2011/files/assets/seo/toc">文字版</a>。</noscript></main>
+<footer><button id="p" type="button">上一頁</button><label><select id="s" aria-label="頁數"></select> / 56</label><button id="n" type="button">下一頁</button></footer>
+<script>
+(function(){
+  var N=56,cur=1,m=document.getElementById('m'),s=document.getElementById('s'),p=document.getElementById('p'),n=document.getElementById('n'),x0=null;
+  function src(i){return 'pages/'+('00'+i).slice(-3)+'.jpg'}
+  function wide(){return m.clientWidth>m.clientHeight*1.25}
+  function first(i){return !wide()||i===1?i:i-i%2}
+  function shown(i){return wide()&&i>1&&i<N?[i,i+1]:[i]}
+  function show(i,push){
+    cur=first(Math.min(N,Math.max(1,i)));
+    var L=shown(cur); m.innerHTML=''; m.className=L.length>1?'two':'';
+    L.forEach(function(k){var a=document.createElement('a'),g=document.createElement('img');a.href=src(k);a.target='_blank';a.title='按此放大';g.src=src(k);g.alt='第 '+k+' 頁';a.appendChild(g);m.appendChild(a)});
+    s.value=cur; p.disabled=cur===1; n.disabled=L[L.length-1]===N;
+    if(push)history.replaceState(null,'','#'+cur);
+    var nx=L[L.length-1]+1; if(nx<=N){new Image().src=src(nx); if(wide()&&nx<N)new Image().src=src(nx+1)}
+  }
+  function next(){var L=shown(cur);if(L[L.length-1]<N)show(L[L.length-1]+1,1)}
+  function prev(){if(cur>1)show(cur-1,1)}
+  function fromHash(){var h=location.hash.match(/\d+/);return h?+h[0]:1}
+  for(var i=1;i<=N;i++){var o=document.createElement('option');o.value=i;o.textContent=i;s.appendChild(o)}
+  p.onclick=prev;n.onclick=next;s.onchange=function(){show(+s.value,1)};
+  addEventListener('keydown',function(e){if(e.target===s)return;if(e.key==='ArrowRight'||e.key==='PageDown')next();if(e.key==='ArrowLeft'||e.key==='PageUp')prev()});
+  m.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  m.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)d<0?next():prev()});
+  addEventListener('resize',function(){show(cur)});addEventListener('hashchange',function(){show(fromHash())});
+  show(fromHash());
+})();
+</script>
+</body>
+</html>
